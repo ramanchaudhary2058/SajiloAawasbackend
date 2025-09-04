@@ -38,21 +38,7 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  ssl: {
-    rejectUnauthorized: false // temporarily ignore certificate validation
-  }
+  ssl: process.env.MYSQL_SSL === "true" ? { rejectUnauthorized: true } : undefined
 });
-
-// Test connection on startup
-(async () => {
-  try {
-    const conn = await pool.getConnection();
-    console.log("✅ Connected to Aiven MySQL database");
-    conn.release();
-  } catch (err: any) {
-    console.error("❌ MySQL connection error:", err.message);
-    process.exit(1);
-  }
-})();
 
 export { pool };
