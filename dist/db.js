@@ -1,44 +1,44 @@
 "use strict";
-// import mysql from "mysql2/promise";
-// import dotenv from "dotenv";
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.pool = void 0;
-// dotenv.config();
-// const pool = mysql.createPool({
-//   host: process.env.MYSQL_HOST,
-//   user: process.env.MYSQL_USER,
-//   password: process.env.MYSQL_PASSWORD,
-//   database: process.env.MYSQL_DATABASE,
-//   waitForConnections: true,
-//   connectionLimit: 10,
-//   queueLimit: 0,
-// });
-// // Test connection on startup
-// pool.getConnection()
-//   .then(conn => {
-//     console.log("✅ Connected to MySQL database");
-//     conn.release();
-//   })
-//   .catch(err => {
-//     console.error("❌ MySQL connection error:", err);
-//     process.exit(1);
-//   });
-// export { pool };
 const promise_1 = __importDefault(require("mysql2/promise"));
 const dotenv_1 = __importDefault(require("dotenv"));
 dotenv_1.default.config();
 const pool = promise_1.default.createPool({
     host: process.env.MYSQL_HOST,
-    port: Number(process.env.MYSQL_PORT),
     user: process.env.MYSQL_USER,
     password: process.env.MYSQL_PASSWORD,
     database: process.env.MYSQL_DATABASE,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-    ssl: process.env.MYSQL_SSL === "true" ? { rejectUnauthorized: true } : undefined
 });
 exports.pool = pool;
+// Test connection on startup
+pool.getConnection()
+    .then(conn => {
+    console.log("✅ Connected to MySQL database");
+    conn.release();
+})
+    .catch(err => {
+    console.error("❌ MySQL connection error:", err);
+    process.exit(1);
+});
+// import mysql from "mysql2/promise";
+// import dotenv from "dotenv";
+// dotenv.config();
+// const pool = mysql.createPool({
+//   host: process.env.MYSQL_HOST,
+//   port: Number(process.env.MYSQL_PORT),
+//   user: process.env.MYSQL_USER,
+//   password: process.env.MYSQL_PASSWORD,
+//   database: process.env.MYSQL_DATABASE,
+//   waitForConnections: true,
+//   connectionLimit: 10,
+//   queueLimit: 0,
+//   ssl: process.env.MYSQL_SSL === "true" ? { rejectUnauthorized: true } : undefined
+// });
+// export { pool };
